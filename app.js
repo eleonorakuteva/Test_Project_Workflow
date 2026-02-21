@@ -3,6 +3,7 @@ window.addEventListener("load", solve);
 function solve() {
   let firstNameElement = document.getElementById("first-name");
   let lastNameElement = document.getElementById("last-name");
+  let genderElements = document.querySelector('#genderfield');
   let ageElement = document.getElementById("age");
   let storyTitleElement = document.getElementById("story-title");
   let storyElement = document.getElementById("story");
@@ -31,8 +32,12 @@ function solve() {
     let fullName = document.createElement("h4");
     fullName.textContent = `Name: ${firstNameElement.value} ${lastNameElement.value}`;
 
+    let genderValue = genderElements.querySelector("input:checked").value;
+
     let Age = document.createElement("p");
     Age.textContent = `Age: ${ageElement.value}`;
+    let Gender = document.createElement("p");
+    Gender.textContent = `Gender: ${genderValue}`;
 
     let StoryTitle = document.createElement("p");
     StoryTitle.textContent = `Title: ${storyTitleElement.value}`;
@@ -55,6 +60,7 @@ function solve() {
 
     articleElement.appendChild(fullName);
     articleElement.appendChild(Age);
+    articleElement.appendChild(Gender);
     articleElement.appendChild(StoryTitle);
     articleElement.appendChild(StoryText);
 
@@ -68,6 +74,7 @@ function solve() {
 
     let editFirstName = firstNameElement.value;
     let editLastName = lastNameElement.value;
+    let editGender = genderValue;
     let editAge = ageElement.value;
     let editTitle = storyTitleElement.value;
     let editStory = storyElement.value;
@@ -99,6 +106,7 @@ function solve() {
       ageElement.value = editAge;
       storyTitleElement.value = editTitle;
       storyElement.value = editStory;
+      document.querySelector(`input[name="gender"][value="${editGender}"]`).checked = true;
 
       liElement.remove();
 
@@ -108,7 +116,6 @@ function solve() {
     deleteBtn.addEventListener("click", onDelete);
     function onDelete() {
       liElement.remove();
-      publishBtnElement.disabled = false;
     }
 
   }

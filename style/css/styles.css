@@ -49,7 +49,7 @@ body {
   font: 14px Arial, Helvetica, sans-serif;
 }
 
-.form-wrapper label {
+.form-wrapper label,#gendertitle {
   display: block;
   font: 13px Arial, Helvetica, sans-serif;
   color: #888;
@@ -231,4 +231,38 @@ article {
   background-color: #000000;
   padding: 10px;
   opacity: 0.7;
+}
+
+#genderfield{
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  border: none;
+  padding: 0;
+  width: 100%;
+  margin: 0;
+}
+
+#genderfield > *{
+  padding: 0;
+}
+
+
+
+#genderfield input{
+  border: none;
+  box-shadow: none;
+  margin-left: 0;
+}
+
+#gendertitle{
+  display: block;
+  width: 100%;
+  margin-bottom: 0;
+
+}
+
+#genderfield label{
+  display: flex;
+  margin-right: 1rem;
 }
